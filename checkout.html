@@ -1,0 +1,30 @@
+<form id="payment-form">
+  <h2>Información de Envío</h2>
+  <input type="text" placeholder="Nombre completo" required>
+  <input type="email" placeholder="Correo electrónico" required>
+  <textarea placeholder="Dirección completa" required></textarea>
+
+  <h2>Método de Pago</h2>
+  <div class="payment-options">
+    <label><input type="radio" name="payment" value="card" checked> Tarjeta</label>
+    <label><input type="radio" name="payment" value="paypal"> PayPal</label>
+  </div>
+
+  <!-- Simulación segura: no procesa datos reales en demo -->
+  <div id="card-fields">
+    <input type="text" placeholder="Número de tarjeta" maxlength="19">
+    <input type="text" placeholder="MM/AA">
+    <input type="text" placeholder="CVV">
+  </div>
+
+  <button type="submit" class="btn-primary">Confirmar Pedido</button>
+</form>
+
+<script>
+  document.getElementById('payment-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('¡Pedido simulado con éxito! Gracias por tu compra.');
+    localStorage.removeItem('cart');
+    window.location.href = 'index.html';
+  });
+</script>

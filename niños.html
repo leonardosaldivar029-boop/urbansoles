@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Niños – UrbanSoles</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    .top-bar {
+      background: #f5f5f5;
+      padding: 0.5rem 5%;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 1.5rem;
+    }
+    .top-bar a {
+      color: #333;
+      text-decoration: none;
+    }
+    .top-bar a:hover {
+      text-decoration: underline;
+    }
+
+    .main-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      border-bottom: 1px solid #eee;
+    }
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: black;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #333;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #ff4d4d;
+    }
+
+    .search-cart {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f0f0f0;
+      border-radius: 20px;
+      padding: 0.5rem 1rem;
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      padding: 0 0.5rem;
+      width: 150px;
+    }
+    .search-box button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    .cart-icon {
+      cursor: pointer;
+      position: relative;
+      font-size: 1.2rem;
+    }
+    #cart-count {
+      background: #ff4d4d;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 0.8rem;
+      position: absolute;
+      top: -8px;
+      right: -8px;
+    }
+
+    .category-hero {
+      text-align: center;
+      padding: 2rem 5%;
+    }
+    .category-hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .filters-bar {
+      display: flex;
+      gap: 1rem;
+      padding: 1.5rem 5%;
+      background: #f0f8ff;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .filter-btn {
+      background: white;
+      border: 1px solid #ccc;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: #4d79ff;
+      color: white;
+      border-color: #4d79ff;
+    }
+
+    /* Carrusel */
+    .product-carousel {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0 5% 2rem;
+      position: relative;
+    }
+
+    .product-grid-wrapper {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    #ninos-grid {
+      display: flex;
+      gap: 2rem;
+      padding: 0;
+      width: max-content;
+      min-width: 100%;
+      transition: transform 0.4s ease;
+    }
+
+    .carousel-btn {
+      background: #333;
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .carousel-btn:hover {
+      background: #ff4d4d;
+    }
+
+    .carousel-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      min-width: 250px;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .product-info {
+      padding: 1rem;
+    }
+    .product-info h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .price {
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+    .btn-add-to-cart {
+      background: #333;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .btn-add-to-cart:hover {
+      background: #222;
+    }
+
+    @media (max-width: 768px) {
+      .main-nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .search-cart {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <a href="ubicacion.html">Buscar tienda</a>
+    <a href="ayuda.html">Ayuda</a>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="main-nav">
+    <a href="index.html" class="logo">UrbanSoles</a>
+    <ul class="nav-links">
+      <li><a href="damas.html">Mujer</a></li>
+      <li><a href="caballeros.html">Hombre</a></li>
+      <li><a href="niños.html">Niño/a</a></li>
+      <li><a href="#">Ofertas</a></li>
+      <li><a href="#">SNKRS</a></li>
+    </ul>
+    <div class="search-cart">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Buscar">
+        <button>🔍</button>
+      </div>
+      <a href="carrito.html" class="cart-icon">🛒 <span id="cart-count">0</span></a>
+    </div>
+  </header>
+
+  <!-- Hero de categoría -->
+  <section class="category-hero">
+    <h1>Tenis para Niños</h1>
+    <p>Ligeros, resistentes y súper cómodos para correr, jugar y crecer.</p>
+  </section>
+
+  <!-- Filtros -->
+  <div class="filters-bar">
+    <button class="filter-btn active">Todo</button>
+    <button class="filter-btn">Preescolar (2-5 años)</button>
+    <button class="filter-btn">Primaria (6-10 años)</button>
+    <button class="filter-btn">Colores</button>
+  </div>
+
+  <!-- Carrusel de productos -->
+  <h2 class="section-title">Colección Niños</h2>
+  <div class="product-carousel">
+    <button class="carousel-btn prev" data-target="ninos">‹</button>
+    <div class="product-grid-wrapper">
+      <div class="product-grid" id="ninos-grid"></div>
+    </div>
+    <button class="carousel-btn next" data-target="ninos">›</button>
+  </div>
+
+  <script src="js/cart.js"></script>
+  <script>
+    // Productos de niños
+    const productos = [
+      {id:301, name:"UrbanSoles Mini Zoom", price:599, image:"img/imagen1nin.jpg"},
+      {id:302, name:"UrbanSoles Adventure Jr", price:649, image:"img/imagen2nin.jpg"},
+      {id:303, name:"UrbanSoles Galaxy Kids", price:699, image:"img/imagen3nin.jpg"},
+      {id:304, name:"UrbanSoles Sporty Step", price:549, image:"img/imagen4nin.jpg"},
+      {id:305, name:"UrbanSoles Play Flex", price:480, image:"img/imagen5nin.jpg"},
+      {id:306, name:"UrbanSoles Junior Air", price:720, image:"img/imagen6nin.jpg"},
+      {id:307, name:"UrbanSoles Fun Step", price:420, image:"img/imagen7nin.jpg"},
+      {id:308, name:"UrbanSoles Color Blast", price:580, image:"img/imagen8nin.jpg"},
+      {id:309, name:"UrbanSoles Light Runner", price:510, image:"img/imagen9nin.jpg"},
+      {id:310, name:"UrbanSoles Super Grip", price:630, image:"img/imagen10nin.jpg"},
+      {id:311, name:"UrbanSoles Happy Step", price:490, image:"img/imagen11nin.jpg"},
+      {id:312, name:"UrbanSoles Tiny Zoom", price:450, image:"img/imagen12nin.jpg"}
+    ];
+
+    function renderProducts() {
+      const grid = document.getElementById('ninos-grid');
+      if (!grid) return;
+
+      grid.innerHTML = productos.map(p => `
+        <div class="product-card" data-product='${JSON.stringify(p)}'>
+          <img src="${p.image}" alt="${p.name}">
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <p class="price">$${p.price} MXN</p>
+            <button class="btn-add-to-cart">Añadir al carrito</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    let positions = { ninos: 0 };
+
+    function moveCarousel(cat, direction) {
+      const grid = document.getElementById(`${cat}-grid`);
+      const container = grid.parentElement;
+      const cardWidth = 270;
+      const maxScroll = grid.scrollWidth - container.clientWidth;
+      
+      if (direction === 'next') {
+        positions[cat] = Math.min(positions[cat] + cardWidth * 2, maxScroll);
+      } else {
+        positions[cat] = Math.max(positions[cat] - cardWidth * 2, 0);
+      }
+      
+      grid.style.transform = `translateX(-${positions[cat]}px)`;
+    }
+
+    document.querySelectorAll('.carousel-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.target;
+        const dir = btn.classList.contains('next') ? 'next' : 'prev';
+        moveCarousel(cat, dir);
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', renderProducts);
+  </script>
+</body>
+</html>
